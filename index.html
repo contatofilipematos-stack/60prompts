@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Secret - Poses Profissionais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Luxury Metallic Gold Palette */
+            --gold-light: #F9E27E;
+            --gold: #D4AF37;
+            --gold-vibrant: #FFD700;
+            --gold-dark: #8B6508;
+            --gold-deep: #1a1600;
+            --dark-bg: #0a0900; /* Deep gold-tinted black */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .text-yellow-custom {
+            color: var(--gold-vibrant);
+        }
+        .bg-yellow-custom {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+        }
+        .border-yellow-custom {
+            border-color: var(--gold);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .cta-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 40px 15px rgba(212, 175, 55, 0.2);
+            }
+        }
+        
+        .hero-gradient {
+            background: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.25) 0%, transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(212, 175, 55, 0.1) 0%, transparent 40%);
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.08) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, rgba(212, 175, 55, 0.06) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(212, 175, 55, 0.08) 0, transparent 50%), 
+                radial-gradient(at 0% 100%, rgba(212, 175, 55, 0.06) 0, transparent 50%);
+        }
+
+        .gold-glass {
+            background: rgba(212, 175, 55, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .premium-shadow {
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.95);
+        }
+        .italic-black {
+            font-style: italic;
+            font-weight: 900;
+        }
+        
+        .card-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-shine::after {
+            content: "";
+            position: absolute;
+            top: -110%;
+            left: -210%;
+            width: 200%;
+            height: 200%;
+            opacity: 0;
+            transform: rotate(30deg);
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+        .card-shine:hover::after {
+            opacity: 1;
+            top: -30%;
+            left: -30%;
+        }
+
+        @keyframes blob-animation {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        .animate-blob {
+            animation: blob-animation 7s infinite alternate ease-in-out;
+        }
+
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 12s linear infinite;
+        }
+
+        @keyframes border-beam {
+            100% {
+                offset-distance: 100%;
+            }
+        }
+        .border-beam {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: xor;
+            padding: 2px;
+        }
+        .border-beam::after {
+            content: "";
+            position: absolute;
+            aspect-ratio: 1;
+            width: 100px;
+            background: linear-gradient(to left, var(--gold-vibrant), transparent);
+            offset-path: rect(0 100% 100% 0 round 4rem);
+            animation: border-beam 4s linear infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #332b00;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Full Gold Theme Utility */
+        .full-gold-gradient {
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.15) 0%, rgba(26, 22, 0, 1) 100%);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="mesh-bg">
+        <div class="absolute top-[10%] left-[20%] w-72 h-72 bg-yellow-custom opacity-[0.06] blur-[120px] rounded-full animate-blob"></div>
+        <div class="absolute bottom-[20%] right-[10%] w-96 h-96 bg-yellow-custom opacity-[0.08] blur-[150px] rounded-full animate-blob" style="animation-delay: 2s"></div>
+    </div>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
